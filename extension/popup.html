@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Offer Wallet Sync</title>
+<style>
+  :root { --bg: #f1f4f3; --surface: #fff; --fg: #13201c; --muted: #586862; --line: #d5ddda; --accent: #0a6b55; --accent-fg: #fff; --warn: #8f4e00; --warn-soft: #fbe9cf; --ok-soft: #d9efe8; --danger: #b3261e; --danger-soft: #fbdedb; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0e1513; --surface: #17201d; --fg: #e7eeeb; --muted: #94a59f; --line: #2b3834; --accent: #52d0a9; --accent-fg: #05231a; --warn: #f1b566; --warn-soft: #3a2b14; --ok-soft: #143a30; --danger: #ff8d82; --danger-soft: #40201d; color-scheme: dark } }
+  * { box-sizing: border-box }
+  body { margin: 0; width: 340px; padding: 14px; background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; flex-direction: column; gap: 12px }
+  h1 { font-size: 16px; margin: 0 }
+  p { margin: 0 } .muted { color: var(--muted); font-size: 13px }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px }
+  li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; gap: 10px; align-items: center }
+  li div { flex: 1; min-width: 0 } li b { display: block } li span { display: block; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  button { font: inherit; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); padding: 6px 14px; cursor: pointer; font-weight: 600 }
+  button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent) }
+  button:disabled { opacity: .55; cursor: default }
+  #status { border-radius: 10px; padding: 9px 12px; font-size: 13px }
+  #status.working, #status.waiting { background: var(--warn-soft); color: var(--warn) }
+  #status.ok { background: var(--ok-soft); color: var(--accent) }
+  #status.error { background: var(--danger-soft); color: var(--danger) }
+  details { font-size: 13px } summary { cursor: pointer; color: var(--muted) }
+  input { width: 100%; font: inherit; font-size: 12px; padding: 6px 8px; border: 1px solid var(--muted); border-radius: 8px; background: var(--surface); color: var(--fg); margin-top: 6px }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+</style>
+</head>
+<body>
+  <h1>Offer Wallet Sync</h1>
+  <ul id="tabs"></ul>
+  <p id="none" class="muted" hidden>Open the offers page for one of your Chase or Amex cards in a tab, then click this icon again.</p>
+  <div id="status" role="status" hidden></div>
+  <p id="conn" class="muted"></p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="open">Open Offer Wallet</button><button id="copy" hidden>Copy captured page</button></div>
+  <details>
+    <summary>Settings</summary>
+    <label>Your Offer Wallet link
+      <input id="wallet" type="url" spellcheck="false" placeholder="https://claude.ai/artifact/…"></label>
+    <p class="muted" id="wallet-msg" style="margin-top:6px">Captured pages are only handed to this page.</p>
+  </details>
+  <script src="popup.js"></script>
+</body>
+</html>

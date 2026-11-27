@@ -1,0 +1,14 @@
+{
+  "name": "offer-wallet",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Track Chase and Amex card offers in one place, with a Chrome extension that imports them for you.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "zip": "rm -f offer-wallet-sync.zip && cd extension && zip -q -r ../offer-wallet-sync.zip ."
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  },
+  "engines": { "node": ">=20" }
+}
