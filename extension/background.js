@@ -54,7 +54,10 @@ async function captured(msg, tab) {
   queue.push(item);
   await chrome.storage.session.set({ queue });
   const what = "Read " + text.split("\n").length.toLocaleString() + " lines from " + issuer + " in " + (msg.seconds || 0) + "s (" + String(msg.why || "done").slice(0, 60) + "). ";
+  await chrome.storage.session.set({ lastRead: what });
   const w = await askWallets("pending");
+  // The wallet may already have collected it while we were asking; don't overwrite its confirmation.
+  if (!(await getQueue()).some((q) => q.id === item.id)) return;
   await setStatus("waiting", what + (w.connected ? "Sent to Offer Wallet: switch to that tab to review and save."
     : w.tabs ? "Offer Wallet is open but didn't answer. Click on that tab, or reload it. You can also use Copy below and paste into Import."
     : "Now press Open Offer Wallet to finish."));
@@ -74,7 +77,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     if (msg.type === "ack" && fromWallet && typeof msg.id === "string") {
       const queue = (await getQueue()).filter((q) => q.id !== msg.id);
       await chrome.storage.session.set({ queue });
-      if (!queue.length) await setStatus("ok", "Offer Wallet has the page. Review and save the offers there.");
+      if (!queue.length) await setStatus("ok", ((await chrome.storage.session.get("lastRead")).lastRead || "") + "Offer Wallet has the page. Review and save the offers there.");
       return reply({ ok: true });
     }
     reply(null);

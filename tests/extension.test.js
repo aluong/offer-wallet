@@ -105,6 +105,8 @@ test("extension: one click scrolls the bank page and the offers land in Offer Wa
   assert.equal(await bank.evaluate(() => scrollY), 0);
   // The capture was acknowledged and removed from the extension's memory.
   await pop.waitForFunction(() => /Offer Wallet has the page/.test(document.querySelector("#status").textContent));
+  // The capture summary (how much was read and why it stopped) survives the hand-off confirmation.
+  assert.match(await statusText(pop), /Read [\d,]+ lines from Chase in \d+s \(reached the end\)\. Offer Wallet has the page/);
   assert.deepEqual(await pop.evaluate(async () => (await chrome.storage.session.get("queue")).queue), []);
   await Promise.all([bank.close(), wallet.close(), pop.close()]);
 });
